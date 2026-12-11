@@ -87,3 +87,9 @@ const deleteMessage = async (req, res) => {
     return res.status(500).json({ message: "Failed to delete message." });
   }
 };
+
+module.exports = {
+  getAllMessages,
+  createNewMessage,
+  deleteMessage,
+};
