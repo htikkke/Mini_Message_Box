@@ -110,3 +110,9 @@ const LogOut = async (req, res) => {
     message: "Logged Out Successfully!",
   });
 };
+
+module.exports = {
+  Register,
+  LogIn,
+  LogOut,
+};
