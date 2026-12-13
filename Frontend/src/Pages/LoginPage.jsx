@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function LoginPage() {
   return (
     <main
@@ -45,12 +47,12 @@ export default function LoginPage() {
 
         <p className="mt-5 text-sm text-purple-800 text-center">
           Don&apos;t have an account?{" "}
-          <a
-            href="#register"
+          <Link
+            to="/register"
             className="text-purple-950 font-semibold underline underline-offset-2 hover:text-purple-700"
           >
             Register
-          </a>
+          </Link>
         </p>
       </div>
     </main>
