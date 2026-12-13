@@ -1,24 +1,59 @@
 export default function RegisterPage() {
   return (
-    <main>
-      <div>
-        <h1>Mini-Message-Box</h1>
-        <p>Register your information for your account</p>
-        <form>
+    <main
+      id="register-container"
+      className="min-h-screen bg-linear-to-br from-purple-200 via-purple-300 to-indigo-200 flex items-center justify-center px-4 py-8"
+    >
+      <div className="w-full max-w-md p-7 bg-white/80 backdrop-blur-md border border-purple-200 rounded-2xl shadow-xl">
+        <h1 className="text-3xl text-purple-950 font-bold mb-1.5 text-center">
+          Mini-Message-Box
+        </h1>
+        <p className="text-sm text-purple-800 text-center mb-6">
+          Register your information for your account
+        </p>
+
+        <form className="flex flex-col gap-4">
           <div>
-            <label>Username</label>
-            <input type="text" placeholder="Enter your Username" />
+            <label className="block text-xs font-medium text-purple-900 mb-1">
+              Username
+            </label>
+            <input
+              type="text"
+              placeholder="Enter your Username"
+              className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+            />
           </div>
+
           <div>
-            <label>Email</label>
-            <input type="email" placeholder="Enter your Email" />
+            <label className="block text-xs font-medium text-purple-900 mb-1">
+              Email
+            </label>
+            <input
+              type="email"
+              placeholder="Enter your Email"
+              className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+            />
           </div>
+
           <div>
-            <label>Password</label>
-            <input type="password" placeholder="Password(at least 8 numbers)" />
+            <label className="block text-xs font-medium text-purple-900 mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              placeholder="Password (at least 8 characters)"
+              className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+            />
           </div>
-          <button>Submit</button>
+
+          <button
+            type="submit"
+            className="mt-2 w-full bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-md transition cursor-pointer"
+          >
+            Submit
+          </button>
         </form>
+
         <p className="mt-5 text-sm text-purple-800 text-center">
           Already have an account?{" "}
           <a
