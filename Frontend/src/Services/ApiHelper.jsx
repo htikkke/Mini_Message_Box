@@ -1,6 +1,7 @@
 const BASE_URL = "http://localhost:8000";
 
 export default async function ApiRequest(endpoint, options = {}) {
+  // fetch the data
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     ...options,
     credentials: "include",
@@ -9,8 +10,9 @@ export default async function ApiRequest(endpoint, options = {}) {
       ...options.headers,
     },
   });
-
+  // change to json data
   const data = await response.json().catch(() => ({}));
+  // If response is not ok , throw error
   if (!response.ok) {
     const error = new Error(
       data.message || `Request failed (${response.status})`,
@@ -18,6 +20,6 @@ export default async function ApiRequest(endpoint, options = {}) {
     error.status = response.status;
     throw error;
   }
-
+  // return data
   return data;
 }
