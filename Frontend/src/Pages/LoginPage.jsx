@@ -1,15 +1,57 @@
 export default function LoginPage() {
   return (
-    <main>
-      <h1>Welcome to Mini-Message-Box</h1>
-      <p>Please,Login to your account</p>
-      <p>
-        Don't have an account?,
-        <a>Register</a>
-      </p>
-      <div>
-        <input type="text" placeholder="User-Name" />
-        <input type="password" placeholder="Password" />
+    <main
+      id="login-container"
+      className="min-h-screen bg-linear-to-br from-purple-200 via-purple-300 to-indigo-200 flex items-center justify-center px-4"
+    >
+      <div className="w-full max-w-xl p-7 bg-white/80 backdrop-blur-md border border-purple-200 rounded-2xl shadow-xl">
+        <h1 className="text-3xl text-purple-950 font-bold mb-1.5 text-center">
+          Welcome to Mini-Message-Box
+        </h1>
+        <p className="text-sm text-purple-800 text-center mb-6">
+          Please log in to your account
+        </p>
+
+        <form className="flex flex-col gap-4">
+          <div>
+            <label className="block text-xs font-medium text-purple-900 mb-1">
+              Username
+            </label>
+            <input
+              type="text"
+              placeholder="Enter your username"
+              className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-purple-900 mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              placeholder="Enter your password"
+              className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="mt-2 w-full bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-md transition cursor-pointer"
+          >
+            Login
+          </button>
+        </form>
+
+        <p className="mt-5 text-sm text-purple-800 text-center">
+          Don&apos;t have an account?{" "}
+          <a
+            href="#register"
+            className="text-purple-950 font-semibold underline underline-offset-2 hover:text-purple-700"
+          >
+            Register
+          </a>
+        </p>
       </div>
     </main>
   );
