@@ -152,9 +152,10 @@ export default function RegisterPage() {
 
           <button
             type="submit"
+            disabled={loading}
             className="mt-2 w-full bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-md transition cursor-pointer"
           >
-            Create Account
+            {loading ? "Creating Account" : "Create Account"}
           </button>
         </form>
 
