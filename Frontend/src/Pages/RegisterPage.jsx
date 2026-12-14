@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 export default function RegisterPage() {
+  // Input-states
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   return (
     <main
       id="register-container"
@@ -52,7 +58,7 @@ export default function RegisterPage() {
             type="submit"
             className="mt-2 w-full bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-md transition cursor-pointer"
           >
-            Submit
+            Create Account
           </button>
         </form>
 
