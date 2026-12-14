@@ -97,6 +97,14 @@ export default function RegisterPage() {
             {error}
           </div>
         )}
+        {success && (
+          <div
+            role="status"
+            className="px-4 py-3 rounded-lg bg-green-50 border border-green-300 text-green-700 text-sm font-medium"
+          >
+            {success}
+          </div>
+        )}
 
         <form
           onSubmit={handleSubmit}
