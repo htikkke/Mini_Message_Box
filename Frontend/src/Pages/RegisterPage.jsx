@@ -11,6 +11,27 @@ export default function RegisterPage() {
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
+  // Basic Form Validation
+  const validateForm = () => {
+    if (!username.trim()) {
+      return "Username cannot be empty.";
+    }
+    if (!email.trim()) {
+      return "Email address cannot be empty.";
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return "Please enter a valid email address.";
+    }
+    if (!password) {
+      return "Password cannot be empty.";
+    }
+    if (password.length < 8) {
+      return "Password must be at least 8 characters long.";
+    }
+    return null;
+  };
+
   return (
     <main
       id="register-container"
