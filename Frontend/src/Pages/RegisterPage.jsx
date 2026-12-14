@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import ApiRequest from "../Services/ApiHelper";
 
 export default function RegisterPage() {
   // Input-states
@@ -30,6 +31,45 @@ export default function RegisterPage() {
       return "Password must be at least 8 characters long.";
     }
     return null;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    const validateError = validateForm();
+    if (validateError) {
+      setError(validateError);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await ApiRequest("/users", {
+        method: "POST",
+        header: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: username.trim(),
+          email: email.trim(),
+          password,
+        }),
+      });
+
+      setSuccess("Account created successfully!Redirecting to login...");
+      setUsername("");
+      setEmail("");
+      setPassword("");
+    } catch (error) {
+      setError(
+        error.message ||
+          "Registration failed.Username or email may already exist.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
