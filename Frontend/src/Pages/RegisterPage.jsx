@@ -89,7 +89,11 @@ export default function RegisterPage() {
           Register your information for your account
         </p>
 
-        <form className="flex flex-col gap-4">
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="flex flex-col gap-4"
+        >
           <div>
             <label className="block text-xs font-medium text-purple-900 mb-1">
               Username
