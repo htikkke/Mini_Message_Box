@@ -88,6 +88,15 @@ export default function RegisterPage() {
         <p className="text-sm text-purple-800 text-center mb-6">
           Register your information for your account
         </p>
+        {/* Success and error banners */}
+        {error && (
+          <div
+            role="alert"
+            className="px-4 py-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm font-medium"
+          >
+            {error}
+          </div>
+        )}
 
         <form
           onSubmit={handleSubmit}
