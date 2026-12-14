@@ -1,8 +1,9 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import ApiRequest from "../Services/ApiHelper";
 
 export default function RegisterPage() {
+  const navigate = useNavigate();
   // Input-states
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -62,6 +63,9 @@ export default function RegisterPage() {
       setUsername("");
       setEmail("");
       setPassword("");
+      setTimeout(() => {
+        navigate("/");
+      }, 1500);
     } catch (error) {
       setError(
         error.message ||
