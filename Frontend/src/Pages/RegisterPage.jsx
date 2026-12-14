@@ -47,9 +47,9 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      await ApiRequest("/users", {
+      await ApiRequest("/auth/register", {
         method: "POST",
-        header: {
+        headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -59,7 +59,7 @@ export default function RegisterPage() {
         }),
       });
 
-      setSuccess("Account created successfully!Redirecting to login...");
+      setSuccess("Account created successfully! Redirecting to login...");
       setUsername("");
       setEmail("");
       setPassword("");
@@ -69,7 +69,7 @@ export default function RegisterPage() {
     } catch (error) {
       setError(
         error.message ||
-          "Registration failed.Username or email may already exist.",
+          "Registration failed. Username or email may already exist.",
       );
     } finally {
       setLoading(false);
@@ -117,6 +117,8 @@ export default function RegisterPage() {
             </label>
             <input
               type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter your Username"
               className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
             />
@@ -128,6 +130,8 @@ export default function RegisterPage() {
             </label>
             <input
               type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your Email"
               className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
             />
@@ -139,6 +143,8 @@ export default function RegisterPage() {
             </label>
             <input
               type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Password (at least 8 characters)"
               className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
             />
