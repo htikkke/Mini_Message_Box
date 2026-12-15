@@ -97,6 +97,8 @@ export default function LoginPage() {
             </label>
             <input
               type="text"
+              value={loginUsername}
+              onChange={(e) => setLoginUsername(e.target.value)}
               placeholder="Enter your username"
               className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
             />
@@ -108,6 +110,8 @@ export default function LoginPage() {
             </label>
             <input
               type="password"
+              value={loginPassword}
+              onChange={(e) => setLoginPassword(e.target.value)}
               placeholder="Enter your password"
               className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
             />
