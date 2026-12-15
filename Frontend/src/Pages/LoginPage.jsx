@@ -5,6 +5,10 @@ export default function LoginPage() {
   // Login-Input-states
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
+  // Success,Loading and Error States for login
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [loginSuccess, setLoginSuccess] = useState("");
+  const [loginError, setLoginError] = useState("");
 
   return (
     <main
