@@ -4,7 +4,7 @@ import ApiRequest from "../Services/ApiHelper";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-  // Input-states
+  // Register-Input-states
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
