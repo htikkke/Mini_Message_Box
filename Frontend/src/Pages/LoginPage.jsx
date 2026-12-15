@@ -1,20 +1,21 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import ApiRequest from "../Services/ApiHelper";
 
 export default function LoginPage() {
   // Login-Input-states
-  const [loginUsername, setLoginUsername] = useState("");
+  const [loginIdentifier, setLoginIdentifier] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
-  // Success,Loading and Error States for login
+
+  // Success, Loading and Error States for login
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginSuccess, setLoginSuccess] = useState("");
   const [loginError, setLoginError] = useState("");
 
   // Validation for login-inputs
   const validateLogin = () => {
-    if (!loginUsername.trim()) {
-      return "Username cannot be empty.";
+    if (!loginIdentifier.trim()) {
+      return "Username or email cannot be empty.";
     }
     if (!loginPassword) {
       return "Password cannot be empty.";
@@ -33,6 +34,7 @@ export default function LoginPage() {
       setLoginError(validateError);
       return;
     }
+
     setLoginLoading(true);
     try {
       await ApiRequest("/auth/login", {
@@ -41,18 +43,18 @@ export default function LoginPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          identifier: loginUsername.trim(),
+          identifier: loginIdentifier.trim(),
           password: loginPassword,
         }),
       });
 
-      setLoginSuccess("Logined Successfully! Redirecting to home-page...");
-      setLoginUsername("");
+      setLoginSuccess("Logged in successfully! Redirecting to home page...");
+      setLoginIdentifier("");
       setLoginPassword("");
     } catch (error) {
       setLoginError(
         error.message ||
-          "Login failed! Please check username and password again!",
+          "Login failed! Please check your credentials and try again.",
       );
     } finally {
       setLoginLoading(false);
@@ -76,7 +78,7 @@ export default function LoginPage() {
         {loginError && (
           <div
             role="alert"
-            className="px-4 py-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm font-medium"
+            className="mb-4 px-4 py-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm font-medium"
           >
             {loginError}
           </div>
@@ -84,31 +86,40 @@ export default function LoginPage() {
         {loginSuccess && (
           <div
             role="status"
-            className="px-4 py-3 rounded-lg bg-green-50 border border-green-300 text-green-700 text-sm font-medium"
+            className="mb-4 px-4 py-3 rounded-lg bg-green-50 border border-green-300 text-green-700 text-sm font-medium"
           >
             {loginSuccess}
           </div>
         )}
+
         {/* Login-form */}
         <form onSubmit={handleLogin} noValidate className="flex flex-col gap-4">
           <div>
-            <label className="block text-xs font-medium text-purple-900 mb-1">
-              Username
+            <label
+              htmlFor="login-identifier"
+              className="block text-xs font-medium text-purple-900 mb-1"
+            >
+              Username or Email
             </label>
             <input
+              id="login-identifier"
               type="text"
-              value={loginUsername}
-              onChange={(e) => setLoginUsername(e.target.value)}
-              placeholder="Enter your username"
+              value={loginIdentifier}
+              onChange={(e) => setLoginIdentifier(e.target.value)}
+              placeholder="Enter your username or email"
               className="w-full bg-white/70 text-purple-950 placeholder:text-purple-400 border border-purple-300 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-purple-900 mb-1">
+            <label
+              htmlFor="login-password"
+              className="block text-xs font-medium text-purple-900 mb-1"
+            >
               Password
             </label>
             <input
+              id="login-password"
               type="password"
               value={loginPassword}
               onChange={(e) => setLoginPassword(e.target.value)}
@@ -120,7 +131,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loginLoading}
-            className="mt-2 w-full bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-md transition cursor-pointer"
+            className="mt-2 w-full bg-purple-700 hover:bg-purple-800 disabled:opacity-60 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-md transition cursor-pointer"
           >
             {loginLoading ? "Logging In..." : "Log In"}
           </button>
