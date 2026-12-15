@@ -81,6 +81,14 @@ export default function LoginPage() {
             {loginError}
           </div>
         )}
+        {loginSuccess && (
+          <div
+            role="status"
+            className="px-4 py-3 rounded-lg bg-green-50 border border-green-300 text-green-700 text-sm font-medium"
+          >
+            {loginSuccess}
+          </div>
+        )}
         {/* Login-form */}
         <form onSubmit={handleLogin} noValidate className="flex flex-col gap-4">
           <div>
