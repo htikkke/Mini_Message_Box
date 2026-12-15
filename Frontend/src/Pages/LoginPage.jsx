@@ -115,9 +115,10 @@ export default function LoginPage() {
 
           <button
             type="submit"
+            disabled={loginLoading}
             className="mt-2 w-full bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-md transition cursor-pointer"
           >
-            Login
+            {loginLoading ? "Logging In..." : "Log In"}
           </button>
         </form>
 
