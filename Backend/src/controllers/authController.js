@@ -54,15 +54,17 @@ const Register = async (req, res) => {
 // Log-In
 const LogIn = async (req, res) => {
   try {
-    const { username, password } = req.body;
-    if (!username || !password) {
+    const { identifier, password } = req.body;
+    if (!identifier || !password) {
       return res.status(400).json({
-        message: "Username and Password are required!",
+        message: "Username or Email and Password are required!",
       });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { username },
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [{ email: identifier }, { username: identifier }],
+      },
     });
 
     if (!user) {
@@ -85,6 +87,7 @@ const LogIn = async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
