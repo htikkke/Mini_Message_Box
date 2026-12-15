@@ -72,7 +72,7 @@ export default function LoginPage() {
           Please log in to your account
         </p>
 
-        <form className="flex flex-col gap-4">
+        <form onSubmit={handleLogin} noValidate className="flex flex-col gap-4">
           <div>
             <label className="block text-xs font-medium text-purple-900 mb-1">
               Username
