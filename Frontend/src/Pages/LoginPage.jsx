@@ -72,6 +72,16 @@ export default function LoginPage() {
           Please log in to your account
         </p>
 
+        {/* Error & Success Alert Banners */}
+        {loginError && (
+          <div
+            role="alert"
+            className="px-4 py-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-sm font-medium"
+          >
+            {loginError}
+          </div>
+        )}
+        {/* Login-form */}
         <form onSubmit={handleLogin} noValidate className="flex flex-col gap-4">
           <div>
             <label className="block text-xs font-medium text-purple-900 mb-1">
