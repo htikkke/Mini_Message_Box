@@ -10,6 +10,17 @@ export default function LoginPage() {
   const [loginSuccess, setLoginSuccess] = useState("");
   const [loginError, setLoginError] = useState("");
 
+  // Validation for login-inputs
+  const validateLogin = () => {
+    if (!loginUsername.trim()) {
+      return "Username cannot be empty.";
+    }
+    if (!loginPassword) {
+      return "Password cannot be empty.";
+    }
+    return null;
+  };
+
   return (
     <main
       id="login-container"
