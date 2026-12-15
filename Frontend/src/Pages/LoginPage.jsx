@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import ApiRequest from "../Services/ApiHelper";
 
 export default function LoginPage() {
   // Login-Input-states
@@ -19,6 +20,43 @@ export default function LoginPage() {
       return "Password cannot be empty.";
     }
     return null;
+  };
+
+  // handleLogin
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginSuccess("");
+    setLoginError("");
+
+    const validateError = validateLogin();
+    if (validateError) {
+      setLoginError(validateError);
+      return;
+    }
+    setLoginLoading(true);
+    try {
+      await ApiRequest("/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          identifier: loginUsername.trim(),
+          password: loginPassword,
+        }),
+      });
+
+      setLoginSuccess("Logined Successfully! Redirecting to home-page...");
+      setLoginUsername("");
+      setLoginPassword("");
+    } catch (error) {
+      setLoginError(
+        error.message ||
+          "Login failed! Please check username and password again!",
+      );
+    } finally {
+      setLoginLoading(false);
+    }
   };
 
   return (
