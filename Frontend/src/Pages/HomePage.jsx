@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import ApiRequest from "../Services/ApiHelper";
 import sendIcon from "../assets/send.svg";
 
 export default function HomePage() {
+  const navigate = useNavigate();
   // states for messages
   const [messages, setMessages] = useState([]);
   const [newMessage, setnewMessage] = useState("");
@@ -10,6 +13,26 @@ export default function HomePage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
+  // Fetch all messages
+  useEffect(() => {
+    const fetchMessages = async () => {
+      try {
+        const data = await ApiRequest("/messages");
+        const list = Array.isArray(data) ? data : (data?.messages ?? []);
+        setMessages(list);
+      } catch (err) {
+        if (err.status === 401) {
+          navigate("/login");
+          return;
+        }
+        setError(err?.message ?? "Could not load messages");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMessages();
+  }, [navigate]);
   return (
     <main
       id="home-page-container"
