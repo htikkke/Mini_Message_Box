@@ -1,6 +1,11 @@
+import { useState } from "react";
 import sendIcon from "../assets/send.svg";
 
 export default function HomePage() {
+  // states for messages
+  const [messages, setMessages] = useState([]);
+  const [newMessage, setnewMessage] = useState("");
+
   return (
     <main
       id="home-page-container"
