@@ -2,26 +2,47 @@ import sendIcon from "../assets/send.svg";
 
 export default function HomePage() {
   return (
-    <main id="home-page-container">
+    <main
+      id="home-page-container"
+      className="min-h-screen bg-linear-to-br from-purple-200 via-purple-300 to-indigo-200 flex flex-col"
+    >
       {/* Top Header */}
-      <header>
+      <header className="sticky top-0 z-10 bg-white/70 backdrop-blur-md border-b border-purple-200 px-6 py-3.5 flex items-center justify-between">
         <div>
-          <h1>Mini-Message-box</h1>
-          <p>Leave warm note for everyone!</p>
+          <h1 className="text-xl font-bold text-purple-950">
+            Mini-Message-box
+          </h1>
+          <p className="text-xs text-purple-700">
+            Leave warm note for everyone ✨
+          </p>
         </div>
-        <div>
-          <span>Current Username</span>
-          <button type="button">Log Out</button>
+        <div className="flex items-center gap-3">
+          <span className="text-sm font-medium text-purple-900 bg-purple-100 px-3 py-1 rounded-full">
+            Current Username
+          </span>
+          <button
+            type="button"
+            className="text-xs font-semibold px-3.5 py-2 rounded-xl bg-purple-900 text-white hover:bg-purple-800 transition cursor-pointer"
+          >
+            Log Out
+          </button>
         </div>
       </header>
       {/* Main-message-wall */}
-      <main></main>
+      <main className="flex-1 max-w-7xl w-full mx-auto px-5 pt-6 pb-28"></main>
       {/* Bottom floating Input */}
-      <div>
-        <form>
-          <input type="text" placeholder="Enter your message..." />
-          <button type="submit">
-            <img src={sendIcon} />
+      <div className="fixed bottom-5 inset-x-0 px-4 z-20">
+        <form className="max-w-2xl mx-auto flex items-center gap-2 bg-white/90 backdrop-blur-md border-2 border-purple-300 rounded-full px-5 py-2.5 shadow-xl focus-within:border-purple-600 transition">
+          <input
+            type="text"
+            placeholder="Enter your message..."
+            className="flex-1 bg-transparent text-purple-950 placeholder:text-purple-400 text-sm focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="w-10 h-10 rounded-full bg-purple-700 hover:bg-purple-800 disabled:opacity-50 text-white flex items-center justify-center shadow-md transition cursor-pointer shrink-0"
+          >
+            <img src={sendIcon} className="w-4 h-4 translate-x-0.5" />
           </button>
         </form>
       </div>
