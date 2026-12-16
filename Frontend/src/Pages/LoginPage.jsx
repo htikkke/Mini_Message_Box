@@ -3,6 +3,7 @@ import { useState } from "react";
 import ApiRequest from "../Services/ApiHelper";
 
 export default function LoginPage() {
+  const navigate = useNavigate();
   // Login-Input-states
   const [loginIdentifier, setLoginIdentifier] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
@@ -59,6 +60,9 @@ export default function LoginPage() {
     } finally {
       setLoginLoading(false);
     }
+    setTimeout(() => {
+      navigate("/home");
+    }, 1500);
   };
 
   return (
