@@ -5,6 +5,10 @@ export default function HomePage() {
   // states for messages
   const [messages, setMessages] = useState([]);
   const [newMessage, setnewMessage] = useState("");
+  // Loading,sending and error
+  const [loading, setLoading] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   return (
     <main
