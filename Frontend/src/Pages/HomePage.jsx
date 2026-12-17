@@ -24,6 +24,16 @@ export default function HomePage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
+  const handleLogOut = async () => {
+    try {
+      await ApiRequest("/auth/logout", { method: "POST" });
+    } catch (err) {
+      console.error(err.message);
+    } finally {
+      navigate("/login");
+    }
+  };
+
   // Fetch all messages
   useEffect(() => {
     const fetchMessages = async () => {
@@ -44,6 +54,7 @@ export default function HomePage() {
 
     fetchMessages();
   }, [navigate]);
+
   return (
     <main
       id="home-page-container"
