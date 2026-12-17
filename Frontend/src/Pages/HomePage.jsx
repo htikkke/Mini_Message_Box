@@ -77,6 +77,7 @@ export default function HomePage() {
             </span>
           )}
           <button
+            onClick={handleLogOut}
             type="button"
             className="text-xs font-semibold px-3.5 py-2 rounded-xl bg-purple-900 text-white hover:bg-purple-800 transition cursor-pointer"
           >
