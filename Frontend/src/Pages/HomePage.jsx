@@ -75,6 +75,22 @@ export default function HomePage() {
             {error}
           </div>
         )}
+        {loading ? (
+          <p className="text-center text-purple-900 font-medium mt-16">
+            Loading warm messages...
+          </p>
+        ) : messages.length === 0 ? (
+          <div className="text-center mt-16 bg-white/60 backdrop-blur-sm border border-purple-200 rounded-2xl p-8 max-w-md mx-auto">
+            <p className="text-purple-950 font-semibold text-lg">
+              No messages yet
+            </p>
+            <p className="text-sm text-purple-700 mt-1">
+              Be the first to write something kind below!
+            </p>
+          </div>
+        ) : (
+          <div></div>
+        )}
       </main>
       {/* Bottom floating Input */}
       <div className="fixed bottom-5 inset-x-0 px-4 z-20">
