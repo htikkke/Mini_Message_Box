@@ -38,7 +38,7 @@ export default function LoginPage() {
 
     setLoginLoading(true);
     try {
-      await ApiRequest("/auth/login", {
+      const data = await ApiRequest("/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -52,6 +52,10 @@ export default function LoginPage() {
       setLoginSuccess("Logged in successfully! Redirecting to home page...");
       setLoginIdentifier("");
       setLoginPassword("");
+      // Navigate to home-page
+      setTimeout(() => {
+        navigate("/home", { state: { user: data?.user ?? null } });
+      }, 1500);
     } catch (error) {
       setLoginError(
         error.message ||
@@ -60,9 +64,6 @@ export default function LoginPage() {
     } finally {
       setLoginLoading(false);
     }
-    setTimeout(() => {
-      navigate("/home");
-    }, 1500);
   };
 
   return (
