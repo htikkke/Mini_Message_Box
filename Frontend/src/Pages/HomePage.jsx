@@ -114,10 +114,15 @@ export default function HomePage() {
               const theme = CARD_THEMES[index % CARD_THEMES.length];
 
               return (
-                <article key={msg.id ?? index}>
-                  <p>{text}</p>
-                  <div>
-                    <span>- {authorName}</span>
+                <article
+                  key={msg.id ?? index}
+                  className={`${theme} backdrop-blur-md border rounded-2xl p-4 shadow-md hover:-translate-y-0.5 hover:shadow-lg transition flex flex-col justify-between min-h-32`}
+                >
+                  <p className="text-sm leading-relaxed wrap-break-word">
+                    {text}
+                  </p>
+                  <div className="mt-3 pt-2 border-t border-black/5 flex items-center justify-between text-xs opacity-75">
+                    <span className="font-semibold">- {authorName}</span>
                   </div>
                 </article>
               );
