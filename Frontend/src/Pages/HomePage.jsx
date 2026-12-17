@@ -51,9 +51,11 @@ export default function HomePage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-sm font-medium text-purple-900 bg-purple-100 px-3 py-1 rounded-full">
-            Current Username
-          </span>
+          {currentUser?.username && (
+            <span className="text-sm font-medium text-purple-900 bg-purple-100 px-3 py-1 rounded-full">
+              @{currentUser.username}
+            </span>
+          )}
           <button
             type="button"
             className="text-xs font-semibold px-3.5 py-2 rounded-xl bg-purple-900 text-white hover:bg-purple-800 transition cursor-pointer"
@@ -63,7 +65,17 @@ export default function HomePage() {
         </div>
       </header>
       {/* Main-message-wall */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-5 pt-6 pb-28"></main>
+      <main className="flex-1 max-w-7xl w-full mx-auto px-5 pt-6 pb-28">
+        {/* Error-banner */}
+        {error && (
+          <div
+            role="alert"
+            className="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-300 text-red-700 text-sm font-medium"
+          >
+            {error}
+          </div>
+        )}
+      </main>
       {/* Bottom floating Input */}
       <div className="fixed bottom-5 inset-x-0 px-4 z-20">
         <form className="max-w-2xl mx-auto flex items-center gap-2 bg-white/90 backdrop-blur-md border-2 border-purple-300 rounded-full px-5 py-2.5 shadow-xl focus-within:border-purple-600 transition">
