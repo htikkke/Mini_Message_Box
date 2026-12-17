@@ -101,7 +101,28 @@ export default function HomePage() {
           <div
             id="main-messages-container"
             className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
-          ></div>
+          >
+            {messages.map((msg, index) => {
+              const authorName =
+                msg.author?.username ??
+                msg.user?.username ??
+                msg.username ??
+                "Anonymous";
+
+              const text =
+                msg.content ?? msg.text ?? msg.message ?? "No message!";
+              const theme = CARD_THEMES[index % CARD_THEMES.length];
+
+              return (
+                <article key={msg.id ?? index}>
+                  <p>{text}</p>
+                  <div>
+                    <span>- {authorName}</span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         )}
       </main>
       {/* Bottom floating Input */}
