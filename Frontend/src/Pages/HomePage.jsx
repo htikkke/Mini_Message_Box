@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import ApiRequest from "../Services/ApiHelper";
 import sendIcon from "../assets/send.svg";
 
 export default function HomePage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const currentUser = location.state?.user ?? null;
   // states for messages
   const [messages, setMessages] = useState([]);
   const [newMessage, setnewMessage] = useState("");
