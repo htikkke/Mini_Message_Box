@@ -178,6 +178,8 @@ export default function HomePage() {
           />
           <button
             type="submit"
+            disabled={sending || !newMessage.trim()}
+            aria-label="Send message"
             onClick={handleSendMessage}
             className="w-10 h-10 rounded-full bg-purple-700 hover:bg-purple-800 disabled:opacity-50 text-white flex items-center justify-center shadow-md transition cursor-pointer shrink-0"
           >
