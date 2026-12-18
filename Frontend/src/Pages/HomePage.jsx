@@ -49,6 +49,24 @@ export default function HomePage() {
     }
   };
 
+  // handle delete message
+  const handleDeleteMessage = async (messageID) => {
+    if (!messageID) {
+      setError("Message not found!");
+      return;
+    }
+    setError("");
+    try {
+      await ApiRequest(`/message/${messageID}`, {
+        method: "DELETE",
+      });
+
+      setMessages((prev) => prev.filter((msg) => msg.id !== messageID));
+    } catch (err) {
+      setError(err?.message ?? "Failed to delete your message!");
+    }
+  };
+
   // Handle to log out
   const handleLogOut = async () => {
     try {
