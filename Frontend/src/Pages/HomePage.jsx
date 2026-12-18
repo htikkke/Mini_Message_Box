@@ -179,12 +179,15 @@ export default function HomePage() {
                   </p>
                   <div className="mt-3 pt-2 border-t border-black/5 flex items-center justify-between text-xs opacity-75">
                     <span className="font-semibold">- {authorName}</span>
-                    <button
-                      type="button"
-                      className="text-xs font-medium text-rose-600/80 hover:text-rose-700 hover:bg-rose-100/80 bg-rose-100 px-2 py-1 rounded-lg transition cursor-pointer"
-                    >
-                      Delete
-                    </button>
+                    {currentUser?.id && msg.userId === currentUser.id && (
+                      <button
+                        type="button"
+                        onClick={handleDeleteMessage}
+                        className="text-xs font-medium text-rose-600/80 hover:text-rose-700 hover:bg-rose-100/80 bg-rose-100 px-2 py-1 rounded-lg transition cursor-pointer"
+                      >
+                        Delete
+                      </button>
+                    )}
                   </div>
                 </article>
               );
