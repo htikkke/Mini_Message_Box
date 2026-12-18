@@ -24,6 +24,32 @@ export default function HomePage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
+  const handleSendMessage = async (e) => {
+    e.preventDefault();
+    const trimmedMessage = newMessage.trim();
+    if (!trimmedMessage) return;
+
+    setSending(true);
+    setError("");
+    try {
+      const data = await ApiRequest("/messages", {
+        method: "POST",
+        body: JSON.stringify({ content: trimmedMessage }),
+      });
+
+      const created = data?.messageData ?? data?.newMessage ?? data;
+      if (created?.id) {
+        setMessages((prev) => [created, ...prev]);
+      }
+      setnewMessage("");
+    } catch (err) {
+      setError(err?.message ?? "Failed to post your message!");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  // Handle to log out
   const handleLogOut = async () => {
     try {
       await ApiRequest("/auth/logout", { method: "POST" });
