@@ -176,7 +176,10 @@ export default function HomePage() {
         >
           <input
             type="text"
+            value={newMessage}
+            onChange={(e) => setnewMessage(e.target.value)}
             placeholder="Enter your message..."
+            disabled={sending}
             className="flex-1 bg-transparent text-purple-950 placeholder:text-purple-400 text-sm focus:outline-none"
           />
           <button
