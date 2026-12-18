@@ -20,7 +20,7 @@ export default function HomePage() {
   const [messages, setMessages] = useState([]);
   const [newMessage, setnewMessage] = useState("");
   // Loading,sending and error
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
@@ -170,7 +170,10 @@ export default function HomePage() {
       </main>
       {/* Bottom floating Input */}
       <div className="fixed bottom-5 inset-x-0 px-4 z-20">
-        <form className="max-w-2xl mx-auto flex items-center gap-2 bg-white/90 backdrop-blur-md border-2 border-purple-300 rounded-full px-5 py-2.5 shadow-xl focus-within:border-purple-600 transition">
+        <form
+          onClick={handleSendMessage}
+          className="max-w-2xl mx-auto flex items-center gap-2 bg-white/90 backdrop-blur-md border-2 border-purple-300 rounded-full px-5 py-2.5 shadow-xl focus-within:border-purple-600 transition"
+        >
           <input
             type="text"
             placeholder="Enter your message..."
@@ -178,9 +181,8 @@ export default function HomePage() {
           />
           <button
             type="submit"
-            disabled={sending || !newMessage.trim()}
+            disabled={sending}
             aria-label="Send message"
-            onClick={handleSendMessage}
             className="w-10 h-10 rounded-full bg-purple-700 hover:bg-purple-800 disabled:opacity-50 text-white flex items-center justify-center shadow-md transition cursor-pointer shrink-0"
           >
             <img src={sendIcon} className="w-4 h-4 translate-x-0.5" />
