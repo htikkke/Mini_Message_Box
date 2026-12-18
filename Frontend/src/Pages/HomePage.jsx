@@ -57,7 +57,7 @@ export default function HomePage() {
     }
     setError("");
     try {
-      await ApiRequest(`/message/${messageID}`, {
+      await ApiRequest(`/messages/${messageID}`, {
         method: "DELETE",
       });
 
@@ -179,15 +179,18 @@ export default function HomePage() {
                   </p>
                   <div className="mt-3 pt-2 border-t border-black/5 flex items-center justify-between text-xs opacity-75">
                     <span className="font-semibold">- {authorName}</span>
-                    {currentUser?.id && msg.userId === currentUser.id && (
-                      <button
-                        type="button"
-                        onClick={handleDeleteMessage}
-                        className="text-xs font-medium text-rose-600/80 hover:text-rose-700 hover:bg-rose-100/80 bg-rose-100 px-2 py-1 rounded-lg transition cursor-pointer"
-                      >
-                        Delete
-                      </button>
-                    )}
+                    {/* User can only delete their own-message */}
+                    {currentUser?.id &&
+                      (msg.userId ?? msg.user?.id ?? msg.author?.id) ===
+                        currentUser.id && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteMessage(msg.id)}
+                          className="text-xs font-medium text-rose-600/80 hover:text-rose-700 hover:bg-rose-100/80 bg-rose-100 px-2 py-1 rounded-lg transition cursor-pointer"
+                        >
+                          Delete
+                        </button>
+                      )}
                   </div>
                 </article>
               );
@@ -198,7 +201,7 @@ export default function HomePage() {
       {/* Bottom floating Input */}
       <div className="fixed bottom-5 inset-x-0 px-4 z-20">
         <form
-          onClick={handleSendMessage}
+          onSubmit={handleSendMessage}
           className="max-w-2xl mx-auto flex items-center gap-2 bg-white/90 backdrop-blur-md border-2 border-purple-300 rounded-full px-5 py-2.5 shadow-xl focus-within:border-purple-600 transition"
         >
           <input
