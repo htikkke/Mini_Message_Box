@@ -1,7 +1,7 @@
-require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
+require("dotenv").config(); // load the variable from .env
+const express = require("express"); // Web server နဲ့ routes တွေ တည်ဆောက်ဖို့ Express framework ကို ခေါ်ယူခြင်း
+const cors = require("cors"); // Frontend (ဥပမာ localhost:5173) ကနေ Backend API ကို cross-origin request ခေါ်လို့ရအောင် ခွင့်ပြုခြင်း
+const cookieParser = require("cookie-parser"); // Request ထဲက cookies (ဥပမာ JWT token cookie) တွေကို ဖတ်ပြီး req.cookies ထဲ ထည့်ပေးခြင်း
 const authRoutes = require("./routes/authRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 
