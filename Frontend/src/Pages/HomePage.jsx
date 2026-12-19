@@ -74,7 +74,7 @@ export default function HomePage() {
     } catch (err) {
       console.error(err.message);
     } finally {
-      navigate("/login");
+      navigate("/");
     }
   };
 
